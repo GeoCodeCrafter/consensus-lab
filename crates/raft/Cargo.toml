@@ -1,0 +1,15 @@
+[package]
+name = "consensus-lab-raft"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "consensus_lab_raft"
+path = "src/lib.rs"
+
+[dependencies]
+consensus-lab-core = { path = "../core" }
+serde.workspace = true
+thiserror.workspace = true

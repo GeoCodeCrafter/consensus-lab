@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {
+      "id": 1,
+      "peers": [2, 3],
+      "election_timeout_ticks": 5,
+      "heartbeat_interval_ticks": 2,
+      "clock_skew_ms": 0
+    },
+    {
+      "id": 2,
+      "peers": [1, 3],
+      "election_timeout_ticks": 6,
+      "heartbeat_interval_ticks": 2,
+      "clock_skew_ms": 0
+    },
+    {
+      "id": 3,
+      "peers": [1, 2],
+      "election_timeout_ticks": 7,
+      "heartbeat_interval_ticks": 2,
+      "clock_skew_ms": 0
+    }
+  ],
+  "initial_leader": 1,
+  "baseline_latency_ms": 10,
+  "jitter": {
+    "LogNormal": {
+      "sigma": 0.35
+    }
+  },
+  "partition_schedule": []
+}

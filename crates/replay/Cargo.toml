@@ -1,0 +1,18 @@
+[package]
+name = "consensus-lab-replay"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "consensus_lab_replay"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+consensus-lab-core = { path = "../core" }
+consensus-lab-journal = { path = "../journal" }
+consensus-lab-sim = { path = "../sim" }
+serde.workspace = true
+serde_json.workspace = true

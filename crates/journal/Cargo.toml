@@ -1,0 +1,18 @@
+[package]
+name = "consensus-lab-journal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "consensus_lab_journal"
+path = "src/lib.rs"
+
+[dependencies]
+bytes.workspace = true
+consensus-lab-core = { path = "../core" }
+crc32fast.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

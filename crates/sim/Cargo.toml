@@ -1,0 +1,21 @@
+[package]
+name = "consensus-lab-sim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "consensus_lab_sim"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+consensus-lab-core = { path = "../core" }
+consensus-lab-raft = { path = "../raft" }
+rand.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

@@ -1,0 +1,34 @@
+{
+  "proposals": [
+    {
+      "client_id": "client-demo",
+      "sequence": 1,
+      "command": {
+        "CounterInc": {
+          "key": "ops",
+          "amount": 1
+        }
+      }
+    },
+    {
+      "client_id": "client-demo",
+      "sequence": 2,
+      "command": {
+        "CounterInc": {
+          "key": "ops",
+          "amount": 1
+        }
+      }
+    },
+    {
+      "client_id": "client-demo",
+      "sequence": 3,
+      "command": {
+        "CounterInc": {
+          "key": "ops",
+          "amount": 1
+        }
+      }
+    }
+  ]
+}

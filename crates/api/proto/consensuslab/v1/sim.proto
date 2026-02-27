@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+package consensuslab.v1;
+
+service ControlService {
+  rpc StreamEvents(StreamEventsRequest) returns (stream SimulationEvent);
+  rpc GetNodeState(NodeStateRequest) returns (NodeStateResponse);
+  rpc GetLeaderHistory(LeaderHistoryRequest) returns (LeaderHistoryResponse);
+  rpc InjectFault(InjectFaultRequest) returns (InjectFaultResponse);
+  rpc SetPace(SetPaceRequest) returns (SetPaceResponse);
+}
+
+message StreamEventsRequest {
+  uint64 from_sequence = 1;
+}
+
+message SimulationEvent {
+  uint64 sequence = 1;
+  uint64 at_ms = 2;
+  string node = 3;
+  string kind = 4;
+  string detail_json = 5;
+}
+
+message NodeStateRequest {
+  uint32 node_id = 1;
+}
+
+message NodeStateResponse {
+  bool found = 1;
+  uint32 node_id = 2;
+  string role = 3;
+  uint64 current_term = 4;
+  uint64 commit_index = 5;
+  uint64 last_applied = 6;
+  uint64 log_len = 7;
+  string leader = 8;
+  string snapshot_json = 9;
+}
+
+message LeaderHistoryRequest {}
+
+message LeaderEpoch {
+  uint32 leader = 1;
+  uint64 term = 2;
+  uint64 started_at_ms = 3;
+  uint64 ended_at_ms = 4;
+  bool still_leader = 5;
+}
+
+message LeaderHistoryResponse {
+  repeated LeaderEpoch epochs = 1;
+}
+
+message InjectFaultRequest {
+  uint64 seed = 1;
+  double packet_loss_pct = 2;
+  double duplication_pct = 3;
+  uint64 reorder_window = 4;
+  uint64 max_delay_jitter_ms = 5;
+  bool enable_tamper = 6;
+  double tamper_payload_pct = 7;
+  double forge_sender_pct = 8;
+  uint32 selective_drop_target = 9;
+}
+
+message InjectFaultResponse {
+  bool accepted = 1;
+}
+
+enum Pace {
+  PACE_UNSPECIFIED = 0;
+  PACE_LIVE = 1;
+  PACE_MAX_SPEED = 2;
+  PACE_PAUSED = 3;
+}
+
+message SetPaceRequest {
+  Pace pace = 1;
+}
+
+message SetPaceResponse {
+  string pace = 1;
+}
